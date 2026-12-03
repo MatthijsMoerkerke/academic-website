@@ -56,7 +56,12 @@ jobs:
           sudo apt-get install -y wkhtmltopdf
 
       - name: Update Scholar metrics
-        run: python scripts/update_scholar.py
+        run: |
+          echo "Starting Scholar update"
+          python -u scripts/update_scholar.py
+          echo "Scholar update finished"
+          echo "Current scholar.yaml:"
+          cat data/scholar.yaml
 
       - name: Show updated Scholar file
         run: |
